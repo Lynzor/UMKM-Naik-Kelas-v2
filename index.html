@@ -1,0 +1,2688 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UMKM Naik Kelas Tangerang – Digitalisasi UMKM Kuliner</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --orange: #ff5a1f;
+        --orange-dark: #e04710;
+        --orange-soft: #fff0e8;
+        --green: #16a34a;
+        --green-soft: #eafbf0;
+        --dark: #171310;
+        --cream: #fcf9f4;
+        --white: #ffffff;
+        --gray: #8a7f6d;
+        --gray-light: #a79b85;
+        --border: #eae1d2;
+        --surface: #faf6ee;
+        --red: #e24b4a;
+        --yellow: #ffc533;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--cream);
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: "Sora", sans-serif;
+      }
+      img,
+      svg {
+        display: block;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+      .hidden {
+        display: none !important;
+      }
+
+      /* ═══ NAV ═══ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 6%;
+        background: rgba(252, 249, 244, 0.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 800;
+        font-size: 16px;
+      }
+      .nav-logo-badge {
+        width: 34px;
+        height: 34px;
+        background: var(--orange);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+      }
+      .nav-logo span {
+        color: var(--orange);
+      }
+      nav ul {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+      nav ul a {
+        text-decoration: none;
+        color: var(--gray);
+        font-size: 14px;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+      nav ul a:hover {
+        color: var(--dark);
+      }
+      .nav-cta {
+        background: var(--dark);
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 13.5px;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--orange);
+        transform: translateY(-2px);
+      }
+
+      /* ═══ PROMO STRIP ═══ */
+      .promo-strip {
+        margin-top: 62px;
+        background: var(--dark);
+        color: #fff;
+        text-align: center;
+        padding: 9px;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .promo-strip span {
+        color: var(--yellow);
+        font-weight: 800;
+      }
+
+      /* ═══ HERO ═══ */
+      #hero {
+        position: relative;
+        padding: 90px 6% 70px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        min-height: 88vh;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        pointer-events: none;
+      }
+      .blob-1 {
+        width: 420px;
+        height: 420px;
+        background: var(--orange);
+        opacity: 0.18;
+        top: -120px;
+        right: -80px;
+      }
+      .blob-2 {
+        width: 300px;
+        height: 300px;
+        background: var(--green);
+        opacity: 0.12;
+        bottom: -60px;
+        left: -60px;
+      }
+      .dot-grid {
+        position: absolute;
+        top: 0;
+        right: 4%;
+        width: 260px;
+        height: 260px;
+        background-image: radial-gradient(
+          circle,
+          var(--gray-light) 1.5px,
+          transparent 1.5px
+        );
+        background-size: 22px 22px;
+        opacity: 0.3;
+        pointer-events: none;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+        align-items: center;
+        max-width: 1240px;
+        margin: auto;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        padding: 7px 16px 7px 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 24px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      }
+      .hero-badge-dot {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--orange-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+      }
+      h1.hero-title {
+        font-size: clamp(34px, 4vw, 52px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin-bottom: 22px;
+      }
+      h1.hero-title .hl {
+        color: var(--orange);
+      }
+      .hero-desc {
+        font-size: 16.5px;
+        color: var(--gray);
+        line-height: 1.7;
+        max-width: 480px;
+        margin-bottom: 32px;
+      }
+      .hero-desc b {
+        color: var(--dark);
+      }
+      .hero-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+      }
+      .btn-primary {
+        background: var(--orange);
+        color: #fff;
+        padding: 15px 28px;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 14.5px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        box-shadow: 0 10px 28px rgba(255, 90, 31, 0.32);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 34px rgba(255, 90, 31, 0.4);
+      }
+      .btn-secondary {
+        background: var(--white);
+        color: var(--dark);
+        border: 1px solid var(--border);
+        padding: 15px 26px;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 14.5px;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--dark);
+      }
+      .hero-trust {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .avatars {
+        display: flex;
+      }
+      .avatars span {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid var(--cream);
+        background: var(--orange-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        margin-left: -10px;
+      }
+      .avatars span:first-child {
+        margin-left: 0;
+      }
+      .hero-trust-text {
+        font-size: 12.5px;
+        color: var(--gray);
+      }
+      .hero-trust-text b {
+        color: var(--dark);
+      }
+
+      /* hero visual card */
+      .hero-visual {
+        position: relative;
+      }
+      .hv-card {
+        background: var(--white);
+        border-radius: 28px;
+        padding: 22px;
+        box-shadow: 0 30px 70px rgba(23, 19, 16, 0.12);
+        border: 1px solid var(--border);
+      }
+      .hv-phone {
+        background: var(--dark);
+        border-radius: 22px;
+        padding: 16px;
+        aspect-ratio: 9/17;
+        max-height: 380px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .hv-post {
+        flex: 1;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          #ffd166 0%,
+          var(--orange) 55%,
+          #c0390b 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hv-post::after {
+        content: "✓ Terjadwal";
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.35);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 100px;
+      }
+      .hv-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #fff;
+        font-size: 10.5px;
+      }
+      .float-card {
+        position: absolute;
+        background: var(--white);
+        border-radius: 16px;
+        padding: 12px 15px;
+        box-shadow: 0 12px 30px rgba(23, 19, 16, 0.14);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+      .float-card .fc-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+      .fc-1 {
+        top: -18px;
+        left: -30px;
+      }
+      .fc-1 .fc-icon {
+        background: var(--green-soft);
+      }
+      .fc-2 {
+        bottom: 20px;
+        right: -34px;
+      }
+      .fc-2 .fc-icon {
+        background: var(--orange-soft);
+      }
+      .fc-sub {
+        color: var(--gray);
+        font-weight: 500;
+        font-size: 10.5px;
+      }
+
+      /* ═══ SECTION BASE ═══ */
+      section {
+        padding: 90px 6%;
+      }
+      .container {
+        max-width: 1180px;
+        margin: auto;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--orange-soft);
+        color: var(--orange-dark);
+        border-radius: 100px;
+        padding: 6px 15px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .sec-title {
+        font-size: clamp(26px, 3.2vw, 40px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+      .sec-desc {
+        font-size: 15.5px;
+        color: var(--gray);
+        line-height: 1.7;
+        max-width: 540px;
+      }
+      .sec-head {
+        margin-bottom: 50px;
+      }
+      .sec-head.center {
+        text-align: center;
+      }
+      .sec-head.center .sec-desc {
+        margin: auto;
+      }
+
+      /* ═══ MASALAH ═══ */
+      #masalah {
+        background: var(--dark);
+        color: #fff;
+      }
+      #masalah .eyebrow {
+        background: rgba(255, 90, 31, 0.15);
+        color: #ffa575;
+      }
+      #masalah .sec-title {
+        color: #fff;
+      }
+      #masalah .sec-desc {
+        color: #a89a86;
+      }
+      .pain-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .pain-card {
+        background: #211b14;
+        border: 1px solid #35291b;
+        border-radius: 20px;
+        padding: 26px 22px;
+        transition: 0.3s;
+      }
+      .pain-card:hover {
+        border-color: var(--orange);
+        transform: translateY(-5px);
+      }
+      .pain-num {
+        font-family: "Sora", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--orange);
+        margin-bottom: 14px;
+      }
+      .pain-card h3 {
+        font-size: 15.5px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .pain-card p {
+        font-size: 12.5px;
+        color: #9d8f7a;
+        line-height: 1.6;
+      }
+
+      /* ═══ SOLUSI ═══ */
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        position: relative;
+      }
+      .step-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px 22px;
+        position: relative;
+      }
+      .step-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: var(--dark);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Sora", sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        margin-bottom: 18px;
+      }
+      .step-card:nth-child(4) .step-badge {
+        background: var(--orange);
+      }
+      .step-card h3 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .step-card p {
+        font-size: 12.5px;
+        color: var(--gray);
+        line-height: 1.6;
+      }
+      .step-connector {
+        position: absolute;
+        top: 42px;
+        right: -14px;
+        color: var(--gray-light);
+        font-size: 18px;
+        z-index: 2;
+      }
+
+      /* ═══ PEMBAYARAN ═══ */
+      #pembayaran {
+        background: var(--surface);
+      }
+      .pay-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .pay-method-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 30px 26px;
+        transition: 0.3s;
+      }
+      .pay-method-card:hover {
+        box-shadow: 0 18px 40px rgba(23, 19, 16, 0.08);
+        transform: translateY(-4px);
+      }
+      .pmc-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 18px;
+      }
+      .pmc-icon.a {
+        background: #eaf3ff;
+      }
+      .pmc-icon.b {
+        background: var(--green-soft);
+      }
+      .pmc-icon.c {
+        background: var(--orange-soft);
+      }
+      .pay-method-card h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .pay-method-card p {
+        font-size: 13px;
+        color: var(--gray);
+        line-height: 1.65;
+        margin-bottom: 14px;
+      }
+      .pmc-tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .pmc-tag {
+        font-size: 10.5px;
+        font-weight: 700;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 4px 10px;
+        border-radius: 100px;
+        color: var(--gray);
+      }
+
+      /* ═══ GALERI ═══ */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .ba-card {
+        background: var(--white);
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        transition: 0.3s;
+      }
+      .ba-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 44px rgba(23, 19, 16, 0.1);
+      }
+      .ba-imgs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .ba-img {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        position: relative;
+      }
+      .ba-img.bef {
+        background: #e4ded2;
+      }
+      .ba-img.aft {
+        background: linear-gradient(135deg, #ffe3cc, #ffb27a);
+      }
+      .ba-tag {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        font-size: 9.5px;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 6px;
+        text-transform: uppercase;
+      }
+      .bef .ba-tag {
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+      }
+      .aft .ba-tag {
+        background: var(--orange);
+        color: #fff;
+      }
+      .ba-info {
+        padding: 18px 20px;
+      }
+      .ba-info h4 {
+        font-size: 14.5px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .ba-info p {
+        font-size: 12px;
+        color: var(--gray);
+        margin-bottom: 10px;
+      }
+      .ba-stat {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+      .ba-stat b {
+        font-family: "Sora", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--green);
+      }
+      .ba-stat span {
+        font-size: 11.5px;
+        color: var(--gray);
+      }
+
+      /* ═══ HARGA ═══ */
+      #harga {
+        background: var(--dark);
+      }
+      #harga .eyebrow {
+        background: rgba(255, 90, 31, 0.15);
+        color: #ffa575;
+      }
+      #harga .sec-title {
+        color: #fff;
+      }
+      #harga .sec-desc {
+        color: #a89a86;
+      }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .price-card {
+        background: #211b14;
+        border: 1px solid #35291b;
+        border-radius: 24px;
+        padding: 32px 26px;
+        position: relative;
+        transition: 0.3s;
+      }
+      .price-card.pop {
+        background: var(--orange);
+        border-color: var(--orange);
+        transform: scale(1.03);
+      }
+      .pop-badge {
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--yellow);
+        color: #4a2e00;
+        font-size: 10.5px;
+        font-weight: 800;
+        padding: 5px 16px;
+        border-radius: 100px;
+        white-space: nowrap;
+      }
+      .pc-tier {
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #9d8f7a;
+        margin-bottom: 6px;
+      }
+      .price-card.pop .pc-tier {
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .pc-name {
+        font-family: "Sora", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 18px;
+      }
+      .pc-price {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+      .pc-price .cur {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--gray-light);
+      }
+      .price-card.pop .pc-price .cur {
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .pc-price .num {
+        font-family: "Sora", sans-serif;
+        font-size: 38px;
+        font-weight: 800;
+        color: #fff;
+      }
+      .pc-per {
+        font-size: 12.5px;
+        color: #9d8f7a;
+        margin-bottom: 22px;
+      }
+      .price-card.pop .pc-per {
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .pc-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-bottom: 26px;
+      }
+      .pc-features li {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        font-size: 13px;
+        color: #d5c9b4;
+      }
+      .pc-features li::before {
+        content: "✓";
+        color: var(--orange);
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .price-card.pop .pc-features li {
+        color: #fff;
+      }
+      .price-card.pop .pc-features li::before {
+        color: var(--yellow);
+      }
+      .btn-pilih {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 14px;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 14px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        transition: 0.2s;
+      }
+      .btn-pilih:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+      .price-card.pop .btn-pilih {
+        background: #fff;
+        color: var(--orange);
+        border: none;
+      }
+      .price-card.pop .btn-pilih:hover {
+        background: rgba(255, 255, 255, 0.9);
+      }
+      .harga-note {
+        text-align: center;
+        font-size: 12.5px;
+        color: #9d8f7a;
+        margin-top: 30px;
+      }
+
+      /* ═══ TESTIMONI ═══ */
+      .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .testi-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 26px;
+        transition: 0.3s;
+      }
+      .testi-card:hover {
+        box-shadow: 0 16px 36px rgba(23, 19, 16, 0.08);
+      }
+      .testi-stars {
+        color: var(--orange);
+        font-size: 15px;
+        margin-bottom: 14px;
+        letter-spacing: 2px;
+      }
+      .testi-text {
+        font-size: 13.5px;
+        color: var(--dark);
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+      .testi-author {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 14px;
+      }
+      .testi-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--orange-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+      }
+      .testi-name {
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+      .testi-role {
+        font-size: 11.5px;
+        color: var(--gray);
+      }
+      .testi-metric {
+        background: var(--green-soft);
+        border-radius: 12px;
+        padding: 11px 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .testi-metric b {
+        font-family: "Sora", sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        color: var(--green);
+      }
+      .testi-metric span {
+        font-size: 11px;
+        color: #1a7a3f;
+      }
+
+      /* ═══ FAQ ═══ */
+      #faq {
+        background: var(--surface);
+      }
+      .faq-list {
+        max-width: 720px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .faq-item {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .faq-q {
+        padding: 20px 22px;
+        font-weight: 700;
+        font-size: 14.5px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      .faq-arrow {
+        font-size: 17px;
+        color: var(--orange);
+        transition: transform 0.3s;
+        flex-shrink: 0;
+      }
+      .faq-item.open .faq-arrow {
+        transform: rotate(180deg);
+      }
+      .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      .faq-item.open .faq-a {
+        max-height: 220px;
+      }
+      .faq-a-inner {
+        padding: 0 22px 20px;
+        font-size: 13.5px;
+        color: var(--gray);
+        line-height: 1.7;
+      }
+
+      /* ═══ CTA ═══ */
+      #cta-banner {
+        background: var(--orange);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      #cta-banner .blob {
+        background: #fff;
+      }
+      #cta-banner .container {
+        position: relative;
+        z-index: 2;
+      }
+      #cta-banner h2 {
+        font-size: clamp(26px, 3.6vw, 42px);
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 14px;
+        letter-spacing: -0.02em;
+      }
+      #cta-banner p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 15.5px;
+        margin-bottom: 30px;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn-wa {
+        background: #25d366;
+        color: #fff;
+        padding: 15px 30px;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 14.5px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+        transition: 0.2s;
+      }
+      .btn-wa:hover {
+        transform: translateY(-3px);
+      }
+      .btn-outline-w {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.55);
+        color: #fff;
+        padding: 15px 30px;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 14.5px;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+      .btn-outline-w:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      /* ═══ FOOTER ═══ */
+      footer {
+        background: #120e09;
+        color: #a89a86;
+        padding: 50px 6% 26px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 40px;
+        max-width: 1180px;
+        margin: auto;
+        margin-bottom: 34px;
+      }
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-family: "Sora", sans-serif;
+        font-weight: 800;
+        font-size: 17px;
+        color: #fff;
+        margin-bottom: 14px;
+      }
+      .footer-logo span {
+        color: var(--orange);
+      }
+      .footer-col h4 {
+        font-size: 12.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #fff;
+        margin-bottom: 16px;
+      }
+      .footer-col p,
+      .footer-col a {
+        font-size: 13px;
+        color: #a89a86;
+        line-height: 1.9;
+        text-decoration: none;
+        display: block;
+      }
+      .footer-col a:hover {
+        color: var(--orange);
+      }
+      .footer-bottom {
+        max-width: 1180px;
+        margin: auto;
+        border-top: 1px solid #2a231a;
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      /* ═══ SCROLL REVEAL ═══ */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ═══════════════════════ CHECKOUT OVERLAY ═══════════════════════ */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: var(--cream);
+        z-index: 1000;
+        overflow-y: auto;
+      }
+      .co-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(252, 249, 244, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 6%;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .co-back {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 13.5px;
+        color: var(--dark);
+      }
+      .co-back:hover {
+        color: var(--orange);
+      }
+      .co-title {
+        font-family: "Sora", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+      }
+      .co-wrap {
+        max-width: 1020px;
+        margin: auto;
+        padding: 40px 6% 80px;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 28px;
+      }
+
+      .co-block {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 26px;
+        margin-bottom: 20px;
+      }
+      .co-block-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Sora", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+      .co-step-num {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--dark);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12.5px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .co-field {
+        margin-bottom: 16px;
+      }
+      .co-field label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 7px;
+        color: var(--dark);
+      }
+      .co-field input,
+      .co-field textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 13.5px;
+        background: var(--surface);
+        transition: border-color 0.2s;
+      }
+      .co-field input:focus,
+      .co-field textarea:focus {
+        outline: none;
+        border-color: var(--orange);
+        background: var(--white);
+      }
+
+      .pay-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .pay-tab {
+        padding: 12px 8px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 12px;
+        font-weight: 700;
+        text-align: center;
+        transition: 0.2s;
+        color: var(--gray);
+      }
+      .pay-tab.active {
+        background: var(--dark);
+        color: #fff;
+        border-color: var(--dark);
+      }
+
+      .pay-panel {
+      }
+      .qr-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 10px 0 4px;
+      }
+      .qr-visual {
+        width: 176px;
+        height: 176px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 12px;
+        display: grid;
+        grid-template-columns: repeat(11, 1fr);
+        grid-template-rows: repeat(11, 1fr);
+        gap: 2px;
+        margin-bottom: 16px;
+      }
+      .qr-visual .qs {
+        background: var(--dark);
+        border-radius: 1px;
+      }
+      .qr-visual .qs.off {
+        background: transparent;
+      }
+      .qr-methods {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .qr-methods span {
+        font-size: 10.5px;
+        font-weight: 700;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 5px 11px;
+        border-radius: 100px;
+        color: var(--gray);
+      }
+      .qr-note {
+        font-size: 12px;
+        color: var(--gray);
+        max-width: 300px;
+        line-height: 1.6;
+      }
+
+      .va-bank-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .va-bank {
+        flex: 1;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--surface);
+        transition: 0.2s;
+      }
+      .va-bank.active {
+        border-color: var(--orange);
+        background: var(--orange-soft);
+        color: var(--orange-dark);
+      }
+      .va-number-box {
+        background: var(--surface);
+        border: 1px dashed var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .va-number-label {
+        font-size: 11px;
+        color: var(--gray);
+        margin-bottom: 4px;
+      }
+      .va-number-val {
+        font-family: "Sora", sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .btn-copy {
+        background: var(--dark);
+        color: #fff;
+        padding: 9px 16px;
+        border-radius: 100px;
+        font-size: 11.5px;
+        font-weight: 700;
+        flex-shrink: 0;
+        transition: 0.2s;
+      }
+      .btn-copy:hover {
+        background: var(--orange);
+      }
+      .va-steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .va-steps li {
+        font-size: 12.5px;
+        color: var(--gray);
+        display: flex;
+        gap: 8px;
+      }
+      .va-steps li b {
+        color: var(--dark);
+        flex-shrink: 0;
+      }
+
+      .manual-bank-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .mb-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .mb-row:last-child {
+        border-bottom: none;
+      }
+      .mb-label {
+        font-size: 12px;
+        color: var(--gray);
+      }
+      .mb-val {
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+      .upload-box {
+        border: 2px dashed var(--border);
+        border-radius: 16px;
+        padding: 26px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.2s;
+        position: relative;
+      }
+      .upload-box:hover {
+        border-color: var(--orange);
+        background: var(--orange-soft);
+      }
+      .upload-box.has-file {
+        border-color: var(--green);
+        background: var(--green-soft);
+        border-style: solid;
+      }
+      .upload-icon {
+        font-size: 26px;
+        margin-bottom: 8px;
+      }
+      .upload-text {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 3px;
+      }
+      .upload-sub {
+        font-size: 11px;
+        color: var(--gray);
+      }
+      .upload-box input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      /* summary sidebar */
+      .summary-card {
+        background: var(--dark);
+        border-radius: 22px;
+        padding: 26px;
+        color: #fff;
+        position: sticky;
+        top: 90px;
+      }
+      .summary-title {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #9d8f7a;
+        margin-bottom: 6px;
+      }
+      .summary-pkg {
+        font-family: "Sora", sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        margin-bottom: 18px;
+      }
+      .summary-feat {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #2a231a;
+      }
+      .summary-feat li {
+        font-size: 12px;
+        color: #d5c9b4;
+        display: flex;
+        gap: 8px;
+      }
+      .summary-feat li::before {
+        content: "✓";
+        color: var(--orange);
+        font-weight: 800;
+      }
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #a89a86;
+        margin-bottom: 9px;
+      }
+      .summary-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin: 16px 0 22px;
+        padding-top: 14px;
+        border-top: 1px solid #2a231a;
+      }
+      .summary-total-label {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .summary-total-val {
+        font-family: "Sora", sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--orange);
+      }
+      .btn-confirm {
+        width: 100%;
+        background: var(--orange);
+        color: #fff;
+        padding: 15px;
+        border-radius: 100px;
+        font-weight: 800;
+        font-size: 14px;
+        transition: 0.2s;
+      }
+      .btn-confirm:hover {
+        background: var(--orange-dark);
+      }
+      .summary-secure {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        justify-content: center;
+        margin-top: 14px;
+        font-size: 11px;
+        color: #9d8f7a;
+      }
+
+      /* ═══ SUCCESS OVERLAY ═══ */
+      .success-wrap {
+        max-width: 480px;
+        margin: auto;
+        padding: 100px 6%;
+        text-align: center;
+      }
+      .success-icon {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        margin: 0 auto 26px;
+      }
+      .success-wrap h2 {
+        font-family: "Sora", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .success-wrap > p {
+        font-size: 14.5px;
+        color: var(--gray);
+        line-height: 1.7;
+        margin-bottom: 30px;
+      }
+      .success-detail {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px 22px;
+        text-align: left;
+        margin-bottom: 28px;
+      }
+      .sd-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+      .sd-row:last-child {
+        border-bottom: none;
+      }
+      .sd-label {
+        color: var(--gray);
+      }
+      .sd-val {
+        font-weight: 700;
+      }
+
+      /* ═══ RESPONSIVE ═══ */
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-visual {
+          display: none;
+        }
+        .pain-grid,
+        .steps-grid,
+        .pay-grid,
+        .gallery-grid,
+        .pricing-grid,
+        .testi-grid,
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+        .price-card.pop {
+          transform: none;
+        }
+        .co-wrap {
+          grid-template-columns: 1fr;
+        }
+        .summary-card {
+          position: static;
+        }
+        nav ul {
+          display: none;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        section {
+          padding: 60px 5%;
+        }
+        .pain-grid,
+        .steps-grid,
+        .pay-grid,
+        .gallery-grid,
+        .testi-grid {
+          grid-template-columns: 1fr;
+        }
+        .pay-tabs {
+          grid-template-columns: 1fr;
+        }
+        .va-bank-row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══ NAV ═══ -->
+    <nav>
+      <div class="nav-logo">
+        <div class="nav-logo-badge">🍜</div>
+        UMKM <span>Naik Kelas</span>
+      </div>
+      <ul>
+        <li><a href="#masalah">Masalah</a></li>
+        <li><a href="#solusi">Solusi</a></li>
+        <li><a href="#pembayaran">Pembayaran</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#harga" class="nav-cta">Pesan Sekarang</a>
+    </nav>
+    <div class="promo-strip">
+      🔥 Promo Launching — Diskon jadi <span>Rp 199.000</span> untuk 10 UMKM
+      pertama di Kota Tangerang!
+    </div>
+
+    <!-- ═══ HERO ═══ -->
+    <section id="hero">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="dot-grid"></div>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot">📍</span>
+            Khusus UMKM Kuliner Kota Tangerang
+          </div>
+          <h1 class="hero-title">
+            IG Sepi Jadi <span class="hl">Rame</span>,<br />Orderan Shopee
+            Ngalir Terus
+          </h1>
+          <p class="hero-desc">
+            Kami bantu UMKM kuliner di
+            <b>Pasar Lama, Sukasari, & seluruh Kota Tangerang</b> tampil menarik
+            di Instagram dan dapat penghasilan tambahan dari Shopee Affiliate —
+            lengkap dengan <b>sistem checkout & pembayaran digital</b> yang
+            mudah.
+          </p>
+          <div class="hero-btns">
+            <a href="#harga" class="btn-primary">🛒 Pesan Paket Sekarang</a>
+            <a href="#galeri" class="btn-secondary">Lihat Hasil Klien →</a>
+          </div>
+          <div class="hero-trust">
+            <div class="avatars">
+              <span>👩</span><span>👨</span><span>👩</span>
+            </div>
+            <div class="hero-trust-text">
+              <b>20+ UMKM</b> Tangerang sudah gabung
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hv-card">
+            <div class="float-card fc-1">
+              <div class="fc-icon">📈</div>
+              <div>
+                <div>+2.4K Followers</div>
+                <div class="fc-sub">bulan ini</div>
+              </div>
+            </div>
+            <div class="hv-phone">
+              <div class="hv-post">🍜</div>
+              <div class="hv-row">
+                <span>❤️ 847 · 💬 63</span><span>📤</span>
+              </div>
+            </div>
+            <div class="float-card fc-2">
+              <div class="fc-icon">💳</div>
+              <div>
+                <div>Pembayaran Aman</div>
+                <div class="fc-sub">QRIS · VA · Transfer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ MASALAH ═══ -->
+    <section id="masalah">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="eyebrow">Masalah UMKM</div>
+          <h2 class="sec-title">
+            Kalah Saing Sama Kuliner<br />Jakarta & Tangsel?
+          </h2>
+          <p class="sec-desc">
+            UMKM kuliner Kota Tangerang — dari Pasar Lama sampai perumahan —
+            sering hadapi masalah yang sama.
+          </p>
+        </div>
+        <div class="pain-grid">
+          <div class="pain-card reveal">
+            <div class="pain-num">01</div>
+            <h3>IG Nggak Update</h3>
+            <p>
+              Foto burem, caption "Ready ya kak". Kalah menarik dibanding
+              kuliner kekinian Jakarta/Tangsel.
+            </p>
+          </div>
+          <div class="pain-card reveal">
+            <div class="pain-num">02</div>
+            <h3>Buta Shopee Affiliate</h3>
+            <p>
+              Padahal bisa dapat sales dari luar wilayah Tangerang tanpa keluar
+              biaya iklan sama sekali.
+            </p>
+          </div>
+          <div class="pain-card reveal">
+            <div class="pain-num">03</div>
+            <h3>Nggak Ada Waktu</h3>
+            <p>
+              Sibuk masak & layanin pembeli offline maupun ojek online yang
+              datang silih berganti.
+            </p>
+          </div>
+          <div class="pain-card reveal">
+            <div class="pain-num">04</div>
+            <h3>Takut Biaya Mahal</h3>
+            <p>
+              Budget promosi cuma Rp 200–500rb/bulan. Agensi besar jelas di luar
+              jangkauan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SOLUSI ═══ -->
+    <section id="solusi">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="eyebrow">Cara Kerja</div>
+          <h2 class="sec-title">
+            Dari Pesan Sampai Orderan Masuk,<br />Cuma 4 Langkah
+          </h2>
+          <p class="sec-desc">
+            Proses simpel dari checkout online sampai konten tayang — semua kami
+            yang urus.
+          </p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-badge">1</div>
+            <h3>Pilih Paket & Checkout</h3>
+            <p>
+              Isi data UMKM & bayar langsung via QRIS, Virtual Account, atau
+              transfer manual BCA.
+            </p>
+            <div class="step-connector">→</div>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-badge">2</div>
+            <h3>Verifikasi Otomatis</h3>
+            <p>
+              Pembayaran terverifikasi, dashboard kami update status orderan
+              kamu secara otomatis.
+            </p>
+            <div class="step-connector">→</div>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-badge">3</div>
+            <h3>Kami Foto & Edit</h3>
+            <p>
+              Tim datang ke lokasi usaha kamu di Tangerang, sesi foto 2 jam,
+              editing 1 hari kerja.
+            </p>
+            <div class="step-connector">→</div>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-badge">4</div>
+            <h3>Orderan Masuk Terus</h3>
+            <p>
+              Konten tayang otomatis 30 hari, Shopee Affiliate aktif, laporan
+              insight tiap minggu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PEMBAYARAN ═══ -->
+    <section id="pembayaran">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="eyebrow">Sistem Pembayaran</div>
+          <h2 class="sec-title">Checkout Aman dalam Hitungan Detik</h2>
+          <p class="sec-desc">
+            Bayar pakai metode apa aja — semua transaksi tercatat rapi di sistem
+            kami, terpisah dari kas pribadi.
+          </p>
+        </div>
+        <div class="pay-grid">
+          <div class="pay-method-card reveal">
+            <div class="pmc-icon a">📱</div>
+            <h3>QRIS</h3>
+            <p>
+              Scan sekali, bayar pakai aplikasi apa saja. Otomatis terverifikasi
+              dalam hitungan detik.
+            </p>
+            <div class="pmc-tags">
+              <span>DANA</span><span>OVO</span><span>GoPay</span
+              ><span>m-Banking</span>
+            </div>
+          </div>
+          <div class="pay-method-card reveal">
+            <div class="pmc-icon b">🏦</div>
+            <h3>Virtual Account</h3>
+            <p>
+              Dapat nomor VA unik untuk transfer lewat ATM, mobile banking, atau
+              internet banking.
+            </p>
+            <div class="pmc-tags">
+              <span>BCA</span><span>Mandiri</span><span>BNI</span>
+            </div>
+          </div>
+          <div class="pay-method-card reveal">
+            <div class="pmc-icon c">💳</div>
+            <h3>Transfer Manual</h3>
+            <p>
+              Transfer ke rekening resmi bisnis kami, lalu upload bukti bayar.
+              Diverifikasi tim dalam 1x24 jam.
+            </p>
+            <div class="pmc-tags"><span>BCA 883-0912-345</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ GALERI ═══ -->
+    <section id="galeri">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="eyebrow">Hasil Nyata</div>
+          <h2 class="sec-title">
+            Before vs After Klien Kami<br />di Kota Tangerang
+          </h2>
+          <p class="sec-desc">
+            Transformasi konten UMKM kuliner dari sekitar Pasar Lama & Kota
+            Tangerang.
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <div class="ba-card reveal">
+            <div class="ba-imgs">
+              <div class="ba-img bef">
+                <span>🌑</span>
+                <div class="ba-tag">Before</div>
+              </div>
+              <div class="ba-img aft">
+                <span>🍜</span>
+                <div class="ba-tag">After</div>
+              </div>
+            </div>
+            <div class="ba-info">
+              <h4>Mie Ayam Pasar Lama</h4>
+              <p>
+                Foto gelap tanpa caption → konten estetik, engagement meledak
+              </p>
+              <div class="ba-stat">
+                <b>+340%</b><span>jangkauan Instagram</span>
+              </div>
+            </div>
+          </div>
+          <div class="ba-card reveal">
+            <div class="ba-imgs">
+              <div class="ba-img bef">
+                <span>🌑</span>
+                <div class="ba-tag">Before</div>
+              </div>
+              <div class="ba-img aft">
+                <span>🍢</span>
+                <div class="ba-tag">After</div>
+              </div>
+            </div>
+            <div class="ba-info">
+              <h4>Seblak Sukasari</h4>
+              <p>
+                Nol followers, nol penjualan online → Shopee Affiliate aktif
+              </p>
+              <div class="ba-stat">
+                <b>+40%</b><span>kenaikan omset total</span>
+              </div>
+            </div>
+          </div>
+          <div class="ba-card reveal">
+            <div class="ba-imgs">
+              <div class="ba-img bef">
+                <span>🌑</span>
+                <div class="ba-tag">Before</div>
+              </div>
+              <div class="ba-img aft">
+                <span>🧋</span>
+                <div class="ba-tag">After</div>
+              </div>
+            </div>
+            <div class="ba-info">
+              <h4>Minuman Kekinian Cikokol</h4>
+              <p>Posting nggak rutin → Reels FYP, antrian panjang tiap hari</p>
+              <div class="ba-stat">
+                <b>1.2K</b><span>followers baru/30 hari</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HARGA ═══ -->
+    <section id="harga">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="eyebrow">Pilih Paket</div>
+          <h2 class="sec-title">Harga Terjangkau,<br />Checkout Instan</h2>
+          <p class="sec-desc">
+            Klik pilih paket, isi data, bayar — orderan langsung tercatat di
+            sistem kami.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card reveal">
+            <div class="pc-tier">Paket 1</div>
+            <div class="pc-name">Naik 1 Tangga</div>
+            <div class="pc-price">
+              <span class="cur">Rp</span><span class="num">299</span
+              ><span class="cur">rb</span>
+            </div>
+            <div class="pc-per">per bulan</div>
+            <ul class="pc-features">
+              <li>12 foto produk profesional</li>
+              <li>4 Reels template siap posting</li>
+              <li>Caption + hashtag tiap konten</li>
+              <li>Jadwal posting 30 hari</li>
+              <li>Daftar & setup Shopee Affiliate</li>
+            </ul>
+            <button class="btn-pilih" onclick="openCheckout('p1')">
+              Pilih Paket Ini →
+            </button>
+          </div>
+
+          <div class="price-card pop reveal">
+            <div class="pop-badge">⭐ Paling Laris</div>
+            <div class="pc-tier">Paket 2</div>
+            <div class="pc-name">Naik 2 Tangga</div>
+            <div class="pc-price">
+              <span class="cur">Rp</span><span class="num">499</span
+              ><span class="cur">rb</span>
+            </div>
+            <div class="pc-per">per bulan</div>
+            <ul class="pc-features">
+              <li>Semua di Paket 1 ✓</li>
+              <li>8 Reels orisinal konsep kreatif</li>
+              <li>Balas komentar 2 jam/hari</li>
+              <li>Laporan insight mingguan</li>
+              <li>Optimasi bio & highlight IG</li>
+            </ul>
+            <button class="btn-pilih" onclick="openCheckout('p2')">
+              Pilih Paket Ini →
+            </button>
+          </div>
+
+          <div class="price-card reveal">
+            <div class="pc-tier">Paket 3</div>
+            <div class="pc-name">Naik Kelas</div>
+            <div class="pc-price">
+              <span class="cur">Rp</span><span class="num">799</span
+              ><span class="cur">rb</span>
+            </div>
+            <div class="pc-per">per bulan</div>
+            <ul class="pc-features">
+              <li>Semua di Paket 2 ✓</li>
+              <li>1x live Shopee per bulan</li>
+              <li>FB/IG Ads budget 200rb included</li>
+              <li>Garansi 5 konten FYP per bulan</li>
+              <li>Konsultasi strategi 1 jam/bulan</li>
+            </ul>
+            <button class="btn-pilih" onclick="openCheckout('p3')">
+              Pilih Paket Ini →
+            </button>
+          </div>
+        </div>
+        <p class="harga-note">
+          Tanpa kontrak panjang. Bisa cancel kapan aja. Pembayaran aman via
+          QRIS, VA, atau transfer manual.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ TESTIMONI ═══ -->
+    <section id="testimoni">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="eyebrow">Kata Mereka</div>
+          <h2 class="sec-title">
+            UMKM Tangerang yang Sudah<br />Naik Kelas Bareng Kami
+          </h2>
+        </div>
+        <div class="testi-grid">
+          <div class="testi-card reveal">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">
+              "Checkout-nya gampang banget, tinggal scan QRIS langsung kebayar.
+              Nggak perlu ribet transfer manual. Tim-nya juga profesional pas
+              foto produk."
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar">👩</div>
+              <div>
+                <div class="testi-name">Bu Lastri</div>
+                <div class="testi-role">Mie Ayam Pasar Lama</div>
+              </div>
+            </div>
+            <div class="testi-metric">
+              <b>+40%</b><span>Kenaikan omset 30 hari pertama</span>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">
+              "Laporan mingguan bikin saya tau konten mana yang paling laris.
+              Shopee Affiliate-nya juga mulai ada orderan masuk sendiri dari
+              luar Tangerang."
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar">👨</div>
+              <div>
+                <div class="testi-name">Pak Budi</div>
+                <div class="testi-role">Seblak Sukasari</div>
+              </div>
+            </div>
+            <div class="testi-metric">
+              <b>+340%</b><span>Peningkatan jangkauan Instagram</span>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">
+              "Awalnya ragu soal transfer, tapi ternyata bisa VA jadi lebih
+              dipercaya. Followers nambah 1.200 dalam sebulan. Recommended
+              banget buat UMKM Tangerang!"
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar">👩</div>
+              <div>
+                <div class="testi-name">Kak Rini</div>
+                <div class="testi-role">Minuman Kekinian Cikokol</div>
+              </div>
+            </div>
+            <div class="testi-metric">
+              <b>1.2K</b><span>Followers baru dalam 30 hari</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head center reveal">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="sec-title">Pertanyaan yang Sering Ditanyain</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <div class="faq-q">
+              <span>Metode pembayaran apa saja yang tersedia?</span
+              ><span class="faq-arrow">▾</span>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Kamu bisa bayar via QRIS (DANA, OVO, GoPay, m-banking), Virtual
+                Account (BCA, Mandiri, BNI), atau transfer manual ke rekening
+                resmi BCA kami. Semua transaksi tercatat otomatis di sistem.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <div class="faq-q">
+              <span>Berapa lama verifikasi transfer manual?</span
+              ><span class="faq-arrow">▾</span>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Untuk QRIS dan Virtual Account, verifikasi otomatis dalam
+                hitungan detik. Untuk transfer manual, tim kami verifikasi bukti
+                transfer maksimal 1x24 jam setelah kamu upload buktinya.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <div class="faq-q">
+              <span>Harus kontrak berapa bulan?</span
+              ><span class="faq-arrow">▾</span>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Nggak ada kontrak panjang! Semua paket bisa dipesan bulanan. Mau
+                lanjut atau berhenti, kamu bebas — tanpa biaya penalti apapun.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <div class="faq-q">
+              <span>Foto dilakukan di mana?</span
+              ><span class="faq-arrow">▾</span>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Tim kami datang langsung ke lokasi usaha kamu di area Kota
+                Tangerang. Sesi foto berlangsung sekitar 2 jam, kamu tetap bisa
+                berjualan seperti biasa.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <div class="faq-q">
+              <span>Apakah saya perlu punya akun Shopee dulu?</span
+              ><span class="faq-arrow">▾</span>
+            </div>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Belum punya pun nggak masalah! Kami bantu daftarkan toko Shopee
+                kamu dari nol, termasuk setup produk dan pendaftaran program
+                Affiliate.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section id="cta-banner">
+      <div
+        class="blob"
+        style="
+          width: 340px;
+          height: 340px;
+          top: -100px;
+          left: -60px;
+          opacity: 0.08;
+        "
+      ></div>
+      <div
+        class="blob"
+        style="
+          width: 280px;
+          height: 280px;
+          bottom: -80px;
+          right: -40px;
+          opacity: 0.08;
+        "
+      ></div>
+      <div class="container">
+        <h2>Siap Naik Kelas Sekarang? 🚀</h2>
+        <p>
+          Konsultasi gratis 15 menit. Nggak ada kewajiban beli. Kita ngobrol
+          dulu soal kebutuhan usaha kamu.
+        </p>
+        <div class="cta-btns">
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20kak%2C%20saya%20mau%20konsultasi%20gratis%20untuk%20UMKM%20Naik%20Kelas!"
+            target="_blank"
+            class="btn-wa"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            Chat WhatsApp Sekarang
+          </a>
+          <a href="#harga" class="btn-outline-w">Lihat Semua Paket</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">🍜 UMKM <span>Naik Kelas</span></div>
+          <p style="max-width: 280px; margin-bottom: 14px">
+            Digitalisasi pemasaran UMKM kuliner Kota Tangerang berbasis content
+            marketing, affiliate marketing, dan sistem pembayaran digital.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <a href="#masalah">Masalah</a>
+          <a href="#solusi">Solusi</a>
+          <a href="#harga">Harga</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <p>📍 Jl. Daan Mogot No. 10, Sukasari, Kota Tangerang</p>
+          <p>📱 081234567890</p>
+          <a href="#">📸 @umkmnaikkelas.tangerang</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 UMKM Naik Kelas. Semua hak dilindungi.</span>
+        <span>NIB: 1234567890123</span>
+      </div>
+    </footer>
+
+    <!-- ═══════════════════════ CHECKOUT OVERLAY ═══════════════════════ -->
+    <div class="overlay hidden" id="checkout-overlay">
+      <div class="co-topbar">
+        <button class="co-back" onclick="closeCheckout()">← Kembali</button>
+        <div class="co-title">Checkout Pesanan</div>
+      </div>
+      <div class="co-wrap">
+        <div>
+          <div class="co-block">
+            <div class="co-block-title">
+              <div class="co-step-num">1</div>
+              Data UMKM Kamu
+            </div>
+            <div class="co-field">
+              <label>Nama UMKM / Usaha</label>
+              <input
+                type="text"
+                id="umkm-name"
+                placeholder="Contoh: Mie Ayam Pasar Lama"
+              />
+            </div>
+            <div class="co-field">
+              <label>Nomor WhatsApp Aktif</label>
+              <input
+                type="text"
+                id="umkm-wa"
+                placeholder="Contoh: 081234567890"
+              />
+            </div>
+            <div class="co-field" style="margin-bottom: 0">
+              <label>Alamat Usaha (Kota Tangerang)</label>
+              <input
+                type="text"
+                id="umkm-address"
+                placeholder="Contoh: Jl. Pasar Lama No. 5, Tangerang"
+              />
+            </div>
+          </div>
+
+          <div class="co-block">
+            <div class="co-block-title">
+              <div class="co-step-num">2</div>
+              Pilih Metode Pembayaran
+            </div>
+            <div class="pay-tabs">
+              <button
+                class="pay-tab active"
+                id="tab-qris"
+                onclick="selectPayment('qris')"
+              >
+                📱 QRIS
+              </button>
+              <button class="pay-tab" id="tab-va" onclick="selectPayment('va')">
+                🏦 Virtual Account
+              </button>
+              <button
+                class="pay-tab"
+                id="tab-manual"
+                onclick="selectPayment('manual')"
+              >
+                💳 Transfer Manual
+              </button>
+            </div>
+
+            <div class="pay-panel" id="panel-qris">
+              <div class="qr-box">
+                <div class="qr-visual" id="qr-visual"></div>
+                <div class="qr-methods">
+                  <span>DANA</span><span>OVO</span><span>GoPay</span
+                  ><span>m-Banking</span>
+                </div>
+                <p class="qr-note">
+                  Scan QR di atas menggunakan aplikasi e-wallet atau mobile
+                  banking favorit kamu. Pembayaran terverifikasi otomatis.
+                </p>
+              </div>
+            </div>
+
+            <div class="pay-panel hidden" id="panel-va">
+              <div class="va-bank-row">
+                <button
+                  class="va-bank active"
+                  onclick="selectVaBank(this, 'BCA')"
+                >
+                  BCA
+                </button>
+                <button class="va-bank" onclick="selectVaBank(this, 'Mandiri')">
+                  Mandiri
+                </button>
+                <button class="va-bank" onclick="selectVaBank(this, 'BNI')">
+                  BNI
+                </button>
+              </div>
+              <div class="va-number-box">
+                <div>
+                  <div class="va-number-label">
+                    Nomor Virtual Account (<span id="va-bank-name">BCA</span>)
+                  </div>
+                  <div class="va-number-val" id="va-number">
+                    8830 1912 3456 78
+                  </div>
+                </div>
+                <button
+                  class="btn-copy"
+                  onclick="
+                    copyText(
+                      document
+                        .getElementById('va-number')
+                        .textContent.replace(/\s/g, ''),
+                      this,
+                    )
+                  "
+                >
+                  Salin
+                </button>
+              </div>
+              <ul class="va-steps">
+                <li>
+                  <b>1.</b> Buka aplikasi m-Banking atau ATM bank pilihan kamu
+                </li>
+                <li><b>2.</b> Pilih menu Transfer → Virtual Account</li>
+                <li>
+                  <b>3.</b> Masukkan nomor VA di atas, lalu konfirmasi
+                  pembayaran
+                </li>
+              </ul>
+            </div>
+
+            <div class="pay-panel hidden" id="panel-manual">
+              <div class="manual-bank-card">
+                <div class="mb-row">
+                  <span class="mb-label">Bank Tujuan</span
+                  ><span class="mb-val">Bank BCA</span>
+                </div>
+                <div class="mb-row">
+                  <span class="mb-label">Nomor Rekening</span
+                  ><span class="mb-val" id="bca-number">883-0912-345</span>
+                </div>
+                <div class="mb-row">
+                  <span class="mb-label">Atas Nama</span
+                  ><span class="mb-val">UMKM Naik Kelas</span>
+                </div>
+                <div class="mb-row">
+                  <span class="mb-label">&nbsp;</span>
+                  <button
+                    class="btn-copy"
+                    onclick="copyText('8830912345', this)"
+                  >
+                    Salin No. Rekening
+                  </button>
+                </div>
+              </div>
+              <div class="co-field">
+                <label>Upload Bukti Transfer</label>
+                <div class="upload-box" id="upload-box">
+                  <div class="upload-icon">📎</div>
+                  <div class="upload-text" id="upload-filename">
+                    Klik atau drag file ke sini
+                  </div>
+                  <div class="upload-sub">JPG, PNG, atau PDF — maks 5MB</div>
+                  <input
+                    type="file"
+                    accept="image/*,.pdf"
+                    onchange="handleFileUpload(this)"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="summary-card">
+            <div class="summary-title">Ringkasan Pesanan</div>
+            <div class="summary-pkg" id="co-pkg-name">Naik 2 Tangga</div>
+            <ul class="summary-feat" id="co-pkg-features"></ul>
+            <div class="summary-row">
+              <span>Harga Paket</span><span id="co-pkg-price">Rp 499.000</span>
+            </div>
+            <div class="summary-row">
+              <span>Biaya Admin</span><span>Rp 0</span>
+            </div>
+            <div class="summary-total">
+              <span class="summary-total-label">Total Bayar</span>
+              <span class="summary-total-val" id="co-total-price"
+                >Rp 499.000</span
+              >
+            </div>
+            <button class="btn-confirm" onclick="confirmPayment()">
+              Konfirmasi Pembayaran
+            </button>
+            <div class="summary-secure">🔒 Pembayaran aman & terenkripsi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════ SUCCESS OVERLAY ═══════════════════════ -->
+    <div class="overlay hidden" id="success-overlay">
+      <div class="co-topbar"><div class="co-title">Status Pesanan</div></div>
+      <div class="success-wrap">
+        <div class="success-icon">✅</div>
+        <h2>Pesanan Berhasil Dikirim!</h2>
+        <p>
+          Terima kasih! Tim kami akan verifikasi pembayaran dan menghubungi kamu
+          via WhatsApp dalam waktu maksimal 1x24 jam untuk atur jadwal sesi
+          foto.
+        </p>
+        <div class="success-detail">
+          <div class="sd-row">
+            <span class="sd-label">Paket Dipesan</span
+            ><span class="sd-val" id="success-pkg">Naik 2 Tangga</span>
+          </div>
+          <div class="sd-row">
+            <span class="sd-label">Status</span
+            ><span class="sd-val" style="color: var(--orange)"
+              >Menunggu Verifikasi</span
+            >
+          </div>
+          <div class="sd-row">
+            <span class="sd-label">Estimasi</span
+            ><span class="sd-val">Maks. 1x24 jam</span>
+          </div>
+        </div>
+        <a
+          href="https://wa.me/6281234567890"
+          target="_blank"
+          class="btn-wa"
+          style="margin-bottom: 12px"
+          >💬 Chat Admin via WhatsApp</a
+        >
+        <br />
+        <button
+          class="btn-secondary"
+          style="margin-top: 12px"
+          onclick="backToHome()"
+        >
+          Kembali ke Beranda
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // ═══ SCROLL REVEAL ═══
+      const reveals = document.querySelectorAll(".reveal");
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting)
+              setTimeout(() => e.target.classList.add("visible"), i * 70);
+          });
+        },
+        { threshold: 0.12 },
+      );
+      reveals.forEach((r) => obs.observe(r));
+
+      // ═══ FAQ ACCORDION ═══
+      document.querySelectorAll(".faq-q").forEach((q) => {
+        q.addEventListener("click", () => {
+          const item = q.parentElement;
+          const isOpen = item.classList.contains("open");
+          document
+            .querySelectorAll(".faq-item")
+            .forEach((i) => i.classList.remove("open"));
+          if (!isOpen) item.classList.add("open");
+        });
+      });
+
+      // ═══ PACKAGE DATA ═══
+      const packages = {
+        p1: {
+          name: "Naik 1 Tangga",
+          price: 299000,
+          priceLabel: "Rp 299.000",
+          features: [
+            "12 foto produk profesional",
+            "4 Reels template siap posting",
+            "Caption + hashtag tiap konten",
+            "Jadwal posting 30 hari",
+            "Daftar & setup Shopee Affiliate",
+          ],
+        },
+        p2: {
+          name: "Naik 2 Tangga",
+          price: 499000,
+          priceLabel: "Rp 499.000",
+          features: [
+            "Semua di Paket 1",
+            "8 Reels orisinal konsep kreatif",
+            "Balas komentar 2 jam/hari",
+            "Laporan insight mingguan",
+            "Optimasi bio & highlight IG",
+          ],
+        },
+        p3: {
+          name: "Naik Kelas",
+          price: 799000,
+          priceLabel: "Rp 799.000",
+          features: [
+            "Semua di Paket 2",
+            "1x live Shopee per bulan",
+            "FB/IG Ads budget 200rb included",
+            "Garansi 5 konten FYP per bulan",
+            "Konsultasi strategi 1 jam/bulan",
+          ],
+        },
+      };
+      let currentPkg = null;
+      let currentPaymentMethod = "qris";
+      let uploadedFile = null;
+
+      function formatRp(n) {
+        return "Rp " + n.toLocaleString("id-ID");
+      }
+
+      // ═══ BUILD FAKE QR PATTERN ═══
+      function buildQr() {
+        const grid = document.getElementById("qr-visual");
+        grid.innerHTML = "";
+        const size = 11;
+        const pattern = [];
+        for (let r = 0; r < size; r++) {
+          pattern.push([]);
+          for (let c = 0; c < size; c++) {
+            const isFinder =
+              (r < 3 && c < 3) ||
+              (r < 3 && c > size - 4) ||
+              (r > size - 4 && c < 3);
+            pattern[r][c] = isFinder ? 1 : Math.random() > 0.5 ? 1 : 0;
+          }
+        }
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const cell = document.createElement("div");
+            cell.className = "qs" + (pattern[r][c] ? "" : " off");
+            grid.appendChild(cell);
+          }
+        }
+      }
+      buildQr();
+
+      // ═══ CHECKOUT FLOW ═══
+      function openCheckout(key) {
+        currentPkg = packages[key];
+        document.getElementById("co-pkg-name").textContent = currentPkg.name;
+        document.getElementById("co-pkg-price").textContent =
+          currentPkg.priceLabel;
+        document.getElementById("co-total-price").textContent =
+          currentPkg.priceLabel;
+        const featList = document.getElementById("co-pkg-features");
+        featList.innerHTML = "";
+        currentPkg.features.forEach((f) => {
+          const li = document.createElement("li");
+          li.textContent = f;
+          featList.appendChild(li);
+        });
+        document.getElementById("checkout-overlay").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        window.scrollTo(0, 0);
+        selectPayment("qris");
+        buildQr();
+      }
+
+      function closeCheckout() {
+        document.getElementById("checkout-overlay").classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+
+      function selectPayment(method) {
+        currentPaymentMethod = method;
+        document
+          .querySelectorAll(".pay-tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.getElementById("tab-" + method).classList.add("active");
+        document
+          .querySelectorAll(".pay-panel")
+          .forEach((p) => p.classList.add("hidden"));
+        document.getElementById("panel-" + method).classList.remove("hidden");
+      }
+
+      function selectVaBank(btn, bankName) {
+        document
+          .querySelectorAll(".va-bank")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("va-bank-name").textContent = bankName;
+        const fakeNumbers = {
+          BCA: "8830 1912 3456 78",
+          Mandiri: "7013 8820 1945 22",
+          BNI: "9884 0231 7765 10",
+        };
+        document.getElementById("va-number").textContent =
+          fakeNumbers[bankName];
+      }
+
+      function copyText(text, btn) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "Tersalin ✓";
+          setTimeout(() => (btn.textContent = orig), 1800);
+        });
+      }
+
+      function handleFileUpload(input) {
+        const file = input.files[0];
+        if (file) {
+          uploadedFile = file;
+          document.getElementById("upload-filename").textContent = file.name;
+          document.getElementById("upload-box").classList.add("has-file");
+        }
+      }
+
+      function confirmPayment() {
+        const nameInput = document.getElementById("umkm-name");
+        const waInput = document.getElementById("umkm-wa");
+        if (!nameInput.value.trim()) {
+          nameInput.focus();
+          nameInput.style.borderColor = "var(--red)";
+          return;
+        }
+        if (!waInput.value.trim()) {
+          waInput.focus();
+          waInput.style.borderColor = "var(--red)";
+          return;
+        }
+        if (currentPaymentMethod === "manual" && !uploadedFile) {
+          alert("Mohon upload bukti transfer terlebih dahulu.");
+          return;
+        }
+        document.getElementById("checkout-overlay").classList.add("hidden");
+        document.getElementById("success-overlay").classList.remove("hidden");
+        document.getElementById("success-pkg").textContent = currentPkg.name;
+        window.scrollTo(0, 0);
+      }
+
+      function backToHome() {
+        document.getElementById("success-overlay").classList.add("hidden");
+        document.body.style.overflow = "";
+        window.scrollTo(0, 0);
+      }
+
+      // sticky nav shadow
+      window.addEventListener("scroll", () => {
+        document.querySelector("nav").style.boxShadow =
+          window.scrollY > 20 ? "0 4px 20px rgba(0,0,0,.05)" : "none";
+      });
+    </script>
+  </body>
+</html>
